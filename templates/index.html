@@ -1,250 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}ComentsIA - Gestão Inteligente de Avaliações Google{% endblock %}
+{% block title %}ComentsIA | Respostas a avaliações no Google e no iFood{% endblock %}
 
 {% block extra_head %}
-<!-- DADOS ESTRUTURADOS SCHEMA.ORG (JSON-LD) PARA IAs E BUSCADORES -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://comentsia.com.br/#software",
-      "name": "ComentsIA",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web, Cloud, Windows, macOS, Android, iOS",
-      "url": "https://comentsia.com.br",
-      "description": "Plataforma SaaS de Inteligência Artificial para gestão automatizada de reputação, monitoramento e respostas inteligentes no Google Business Profile e Mercado Livre.",
-      "image": "https://comentsia.com.br/static/logo-symbol.png",
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "BRL",
-        "lowPrice": "{{ '%.2f'|format(PLANOS['free'].preco) }}",
-        "highPrice": "{{ '%.2f'|format(PLANOS['business_anual'].preco) }}",
-        "offerCount": "{{ PLANOS|length }}"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "158",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "featureList": [
-        "Respostas Automatizadas com GPT-4o e Gemini para Google Meu Negócio",
-        "Monitoramento de Reputação e Resposta Pré e Pós-Venda no Mercado Livre",
-        "Calibragem de 5 Tons de Voz Corporativos",
-        "Detecção e Resposta Multilíngue Automática",
-        "Relatórios Executivos em PDF com Gráficos em Alta Resolução"
-      ]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://comentsia.com.br/#organization",
-      "name": "ComentsIA",
-      "url": "https://comentsia.com.br",
-      "logo": "https://comentsia.com.br/static/logo-symbol.png",
-      "description": "Solução corporativa líder em gestão de reputação e inteligência artificial para avaliações de clientes."
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://comentsia.com.br/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "O que é o ComentsIA?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O ComentsIA é uma plataforma que utiliza inteligência artificial avançada (GPT-4o e Gemini) para monitorar, analisar e responder automaticamente avaliações no Google Meu Negócio e perguntas no Mercado Livre, respeitando o tom de voz e diretrizes da sua empresa."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como a IA responde as avaliações no Google?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A IA analisa o sentimento, contexto e estrelas da avaliação do cliente, detecta o idioma original e gera uma resposta personalizada e profissional de acordo com o tom de voz escolhido (Profissional, Amigável, Empático, Direto ou Luxo)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Como funciona o módulo do Mercado Livre?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "O ComentsIA monitora o Score de Saúde da Conta, o termômetro de reputação, os 4 pilares de desempenho do Mercado Livre e permite responder perguntas pré e pós-venda com formalização instantânea por IA."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "É seguro conectar minhas contas?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sim, todas as integrações utilizam conexões oficiais com autenticação OAuth 2.0 dos provedores (Google e Mercado Livre) com criptografia em repouso AES-256."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
+{% if not logged_in %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/orbita.css') }}">
+{% else %}
 <style>
-  /* =======================================================
-     FUTURISTIC GOOGLE DESIGN STYLES (Light, Glass & Vibrant)
-     ======================================================= */
-  
-  /* Luminous Gradient Text */
-  .hero-gradient-title {
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 3.2rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    background: linear-gradient(135deg, #1a73e8 0%, #4f46e5 50%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 1.25rem;
-  }
-
-  .hero-subtext {
-    font-size: 1.2rem;
-    color: #475569;
-    line-height: 1.65;
-    max-width: 680px;
-    margin: 0 auto 2rem auto;
-  }
-
-  /* Glass Cards */
-  .glass-card-futuristic {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(226, 232, 240, 0.85);
-    border-radius: 18px;
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .glass-card-futuristic:hover {
-    transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.96);
-    border-color: rgba(26, 115, 232, 0.3);
-    box-shadow: 0 12px 30px -4px rgba(26, 115, 232, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  }
-
-  /* Futuristic Feature Grid */
-  .feature-item-card {
-    padding: 30px 24px;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-  }
-  .feature-item-card::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .feature-item-card:hover::before {
-    opacity: 1;
-  }
-  .feature-item-card.blue::before { background: linear-gradient(90deg, #1a73e8, #4f46e5); }
-  .feature-item-card.green::before { background: linear-gradient(90deg, #1e8e3e, #10b981); }
-  .feature-item-card.yellow::before { background: linear-gradient(90deg, #f9ab00, #f59e0b); }
-  .feature-item-card.cyan::before { background: linear-gradient(90deg, #06b6d4, #3b82f6); }
-
-  .feature-icon-bubble {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    margin-bottom: 1.25rem;
-    transition: transform 0.2s ease;
-  }
-  .feature-item-card:hover .feature-icon-bubble {
-    transform: scale(1.08);
-  }
-
-  .bubble-blue {
-    background: linear-gradient(135deg, #e8f0fe, #d2e3fc);
-    color: #1a73e8;
-    box-shadow: 0 4px 14px rgba(26, 115, 232, 0.2);
-  }
-  .bubble-green {
-    background: linear-gradient(135deg, #e6f4ea, #ceead6);
-    color: #1e8e3e;
-    box-shadow: 0 4px 14px rgba(30, 142, 62, 0.2);
-  }
-  .bubble-yellow {
-    background: linear-gradient(135deg, #fef7e0, #feefc3);
-    color: #e37400;
-    box-shadow: 0 4px 14px rgba(249, 171, 0, 0.25);
-  }
-  .bubble-cyan {
-    background: linear-gradient(135deg, #e0f2fe, #bae6fd);
-    color: #0284c7;
-    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.2);
-  }
-
-  /* Futuristic Mini Pricing Cards */
-  .pricing-mini-card {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(226, 232, 240, 0.85);
-    border-radius: 18px;
-    padding: 32px 24px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-    transition: all 0.22s ease;
-    position: relative;
-  }
-  .pricing-mini-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px -4px rgba(26, 115, 232, 0.14);
-  }
-  .pricing-mini-card.highlight {
-    background: rgba(255, 255, 255, 0.95);
-    border: 2px solid #1a73e8;
-    box-shadow: 0 8px 30px rgba(26, 115, 232, 0.15);
-  }
-
-  /* Pulsing live badge */
-  .live-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    background: rgba(232, 240, 254, 0.9);
-    border: 1px solid rgba(194, 216, 250, 0.9);
-    border-radius: 9999px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #1a73e8;
-    margin-bottom: 1.5rem;
-    backdrop-filter: blur(8px);
-  }
-  .pulsing-dot {
-    width: 8px;
-    height: 8px;
-    background-color: #1a73e8;
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7);
-    animation: pulse-blue 1.8s infinite;
-  }
-  @keyframes pulse-blue {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(26, 115, 232, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(26, 115, 232, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(26, 115, 232, 0); }
-  }
-
   /* Logged In Dashboard Cards */
   .dashboard-header-card {
     background: rgba(255, 255, 255, 0.88);
@@ -376,474 +138,61 @@
     color: #1e8e3e;
   }
 
-  @media (max-width: 768px) {
-    .hero-gradient-title { font-size: 2.2rem; }
-    .hero-subtext { font-size: 1.05rem; }
-  }
 </style>
+{% endif %}
 {% endblock %}
 
 {% block content %}
+{% if not logged_in %}
+<div class="orbita">
+<header id="topo"><b><img src="{{ url_for('static', filename='favicon.png') }}" alt=""> ComentsIA</b><a class="extra" href="#produto">Como funciona</a><a class="extra" href="#tempo">Simulador</a><a class="extra" href="#duvidas">Dúvidas</a><a href="{{ url_for('planos') }}">Planos</a><a href="{{ url_for('authorize') }}">Entrar ↗</a></header>
+<div class="hero"><section><div class="logos"><img width="24" src="{{ url_for('static', filename='google-logo.svg') }}" alt="Google"> + <img width="48" src="{{ url_for('static', filename='ifood-logo.svg') }}" alt="iFood"> &nbsp; Gestão de avaliações</div>
+<h1>Sua reputação<br>se constrói <em>na resposta.</em></h1><p>Responda às avaliações do Google e do iFood em um só lugar. A ComentsIA sugere textos no tom da sua equipe. Você pode revisar cada resposta ou ativar o envio automático por loja.</p><div class="links"><a href="#demo" id="try">Testar um exemplo ↓</a><a href="{{ url_for('planos') }}">Ver planos ↗</a></div></section>
+<aside id="demo"><svg viewBox="0 0 600 600" fill="none" aria-hidden="true"></svg>
+<article aria-label="Exemplos de resposta"><div><div class="orbit-row"><small id="who"></small><strong></strong></div><blockquote></blockquote></div>
+<div class="edit"><div class="orbit-row"><label for="tone">Tom da resposta</label><select id="tone"><option>Próximo</option><option>Profissional</option><option>Direto</option></select></div><textarea aria-label="Resposta editável"></textarea></div>
+<div class="orbit-row"><small id="num"></small><button>Outra avaliação →</button></div></article>
+<footer>Exemplo editável · Sem cadastro ou publicação</footer></aside></div>
+
+<div class="extra content">
+<section id="produto">
+<small>01 / Como funciona</small>
+<h2>Do primeiro comentário<br>à <em>resposta publicada.</em></h2>
+<div class="split">
+<div id="steps">
+<button aria-pressed="true">Conecte suas lojas<span>Escolha as unidades que sua equipe acompanha. Veja de onde veio cada comentário e o que ficou pendente.</span></button>
+<button aria-pressed="false">Defina a voz da equipe<span>Escolha o tom da loja e inclua orientações sobre o atendimento. A sugestão leva em conta a nota e o relato do cliente.</span></button>
+<button aria-pressed="false">Revise antes de publicar<span>Edite a sugestão ou escreva do zero. Quando quiser, ative as respostas automáticas por loja.</span></button>
+</div>
+<div class="screen" aria-live="polite">
+<div class="orbit-row"><b>Café Aurora</b><small>Exemplo</small></div>
+<div class="panel"><h3>Caixa de entrada</h3>
+<div class="review"><img src="{{ url_for('static', filename='google-logo.svg') }}" alt="Google"><div><b>Rita · Centro</b>O café coado na mesa é uma delícia.</div><strong>★★★★★</strong></div>
+<div class="review"><img src="{{ url_for('static', filename='ifood-logo.svg') }}" alt="iFood"><div><b>Caio · Jardins</b>O café chegou sem açúcar.</div><strong>★★★☆☆</strong></div>
+<div class="review"><img src="{{ url_for('static', filename='google-logo.svg') }}" alt="Google"><div><b>João · Centro</b>O pão de queijo saiu na hora!</div><strong>★★★★★</strong></div></div>
+<div class="panel" hidden><h3>Preferências do Centro</h3><small>Tom escolhido</small><p>Amigável</p><small>Orientações da loja</small><p>“Escreva como a gente fala no balcão. Se o cliente mencionar um produto, fale dele pelo nome.”</p></div>
+<div class="panel" hidden><h3>Resposta para Rita</h3><small>Google · Centro</small><p>“O café coado na mesa é uma delícia.”</p><small>Sugestão da equipe</small><p>Rita, a gente também adora o cheirinho do café passando na mesa. Que bom que você curtiu!</p></div>
+</div></div></section>
+<section id="tempo" class="split">
+<div><small>02 / Seu volume de avaliações</small><h2>Quanto tempo vai nas <em>respostas?</em></h2><p>Ajuste os números à sua rotina e estime quanto tempo a equipe dedica hoje a responder clientes.</p></div>
+<div class="calc"><output aria-live="polite"></output> por mês
+<label for="volume">Avaliações por mês <b></b></label><input id="volume" type="range" min="10" max="1000" step="10" value="120">
+<label for="mins">Minutos por resposta <b></b></label><input id="mins" type="range" min="1" max="15" value="3">
+<footer>Estimativa de trabalho manual com os valores informados.</footer></div></section>
+<section id="duvidas" class="split"><div><small>03 / Perguntas frequentes</small><h2>Antes de <em>começar.</em></h2></div><div>
+<details open><summary>Preciso deixar a publicação automática ligada?</summary><p>Não. Você pode revisar cada texto e decidir quando publicar. No iFood, novas lojas começam com o envio automático desligado.</p></details>
+<details><summary>Posso usar um tom diferente em cada unidade?</summary><p>Sim. Cadastre instruções por loja, incluindo expressões que sua equipe usa e como prefere assinar as mensagens.</p></details>
+<details><summary>Como conecto minha loja do iFood?</summary><p>Com o adicional do iFood ativo, abra Integrações e escolha Conectar loja. Autorize o acesso no Portal do Parceiro e volte à ComentsIA para concluir a conexão.</p></details>
+<details><summary>O que acontece quando testo um exemplo?</summary><p>Os comentários são fictícios. Você pode trocar o tom e editar o texto sem conectar uma conta ou enviar uma mensagem.</p></details>
+</div></section>
+<section class="end"><h2>Comece pela próxima <em>avaliação.</em></h2><div class="links"><a href="{{ url_for('authorize') }}">Entrar com Google ↗</a><a href="{{ url_for('planos') }}">Conhecer os planos</a></div></section>
+<div class="bottom"><img src="{{ url_for('static', filename='favicon.png') }}" alt="" width="28">ComentsIA<a href="{{ url_for('ajuda.ajuda') }}">Central de ajuda</a><a href="#topo">Topo ↑</a></div>
+</div>
+</div>
+<script defer src="{{ url_for('static', filename='js/orbita.js') }}"></script>
+{% else %}
 <div class="container py-2">
 
-  {% if not logged_in %}
-  <!-- =======================================================
-       SEÇÃO NÃO LOGADO (LANDING PAGE FUTURISTA GOOGLE CLEAN)
-       ======================================================= -->
-
-  <!-- Hero Section -->
-  <section class="text-center pt-4 pb-5">
-    <div class="live-pill mb-3">
-      <span class="pulsing-dot"></span>
-      <span>Inteligência Artificial de Alta Conversão para o Google Meu Negócio</span>
-    </div>
-
-    <h1 class="hero-gradient-title mb-3">
-      Transforme avaliações do Google em mais clientes e vendas no piloto automático
-    </h1>
-
-    <p class="hero-subtext mb-4" style="max-width: 780px; margin-left: auto; margin-right: auto; line-height: 1.6;">
-      Monitore, interprete e responda <strong>100% dos seus feedbacks no Google</strong> em segundos com inteligência artificial humanizada. Proteja a nota da sua empresa, converta turistas em múltiplos idiomas e suba para as <strong>primeiras posições do Google Maps</strong>.
-    </p>
-
-    <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
-      <a href="{{ url_for('authorize') }}" class="btn btn-primary btn-lg px-4 py-3 shadow d-inline-flex align-items-center gap-2 rounded-pill fw-semibold">
-        <i class="bi bi-google fs-5"></i> Conectar com o Google Grátis
-      </a>
-      <a href="{{ url_for('planos') }}" class="btn btn-outline-primary btn-lg px-4 py-3 rounded-pill fw-semibold">
-        Ver Planos & Recursos
-      </a>
-    </div>
-
-    <div class="d-flex justify-content-center align-items-center gap-4 text-muted small flex-wrap mt-2">
-      <span><i class="bi bi-shield-check text-success me-1"></i> 100% Conforme LGPD e APIs Oficiais</span>
-      <span><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Respostas em menos de 10 segundos</span>
-      <span><i class="bi bi-shop text-primary me-1"></i> Ideal para Lojas, Clínicas e Redes</span>
-    </div>
-  </section>
-
-  <!-- LEAD MAGNET: SIMULADOR & AUDITORIA GRATUITA DE REPUTAÇÃO COM IA -->
-  <section class="mb-5">
-    <div class="glass-card-futuristic p-4 p-lg-5 rounded-4 shadow-sm border" style="background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.98) 100%);">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-5">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-primary-subtle text-primary fw-bold small mb-2">
-            <i class="bi bi-stars text-warning"></i> Diagnóstico Instantâneo
-          </div>
-          <h2 class="h3 fw-bold text-dark mb-2">Auditoria Rápida & Gratuita de Reputação Online</h2>
-          <p class="text-muted small mb-4">
-            Simule em tempo real o potencial de ranqueamento e o impacto financeiro da automação com IA na sua empresa.
-          </p>
-
-          <form id="auditSimulatorForm" onsubmit="event.preventDefault(); executarSimulacaoAuditoria();">
-            <div class="mb-3">
-              <label class="form-label small fw-bold text-dark mb-1">Nome da sua Empresa ou Loja:</label>
-              <input type="text" id="auditInputNome" class="form-control rounded-3 py-2 px-3 shadow-none" placeholder="Ex: Clínica Odonto Viva ou Hamburgueria Gourmet" required>
-            </div>
-
-            <div class="row g-2 mb-3">
-              <div class="col-sm-6">
-                <label class="form-label small fw-bold text-dark mb-1">Canal Principal:</label>
-                <select id="auditInputCanal" class="form-select rounded-3 py-2 shadow-none">
-                  <option value="google">Google Meu Negócio</option>
-                  <option value="mercadolivre">Mercado Livre</option>
-                </select>
-              </div>
-              <div class="col-sm-6">
-                <label class="form-label small fw-bold text-dark mb-1">Volume Mensal:</label>
-                <select id="auditInputVolume" class="form-select rounded-3 py-2 shadow-none">
-                  <option value="15">Até 15 avaliações/mês</option>
-                  <option value="50">15 a 50 avaliações/mês</option>
-                  <option value="150">50 a 150 avaliações/mês</option>
-                  <option value="300">Mais de 150 avaliações/mês</option>
-                </select>
-              </div>
-            </div>
-
-            <button type="submit" id="btnExecutarAuditoria" class="btn btn-primary w-100 py-2.5 rounded-pill fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-cpu-fill"></i> Gerar Diagnóstico com IA
-            </button>
-          </form>
-        </div>
-
-        <div class="col-lg-7">
-          <div id="auditResultEmpty" class="text-center p-5 rounded-4 bg-light border border-dashed">
-            <div class="p-3 rounded-circle bg-white shadow-sm d-inline-flex mb-3">
-              <i class="bi bi-speedometer2 text-primary fs-2"></i>
-            </div>
-            <h5 class="fw-bold text-dark mb-1">Seu Score de Reputação Aparecerá Aqui</h5>
-            <p class="text-muted small mb-0">Preencha os dados ao lado para ver a análise preditiva e o exemplo de resposta da IA.</p>
-          </div>
-
-          <div id="auditResultContent" class="d-none p-4 rounded-4 bg-white border shadow-sm">
-            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
-              <div>
-                <div class="d-flex align-items-center gap-2 mb-1">
-                  <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 fw-bold small">Diagnóstico Concluído</span>
-                  <span id="auditResultSegmento" class="badge bg-light text-muted border rounded-pill px-2.5 py-1 small"></span>
-                </div>
-                <h4 id="auditResultEmpresaNome" class="h5 fw-bold text-dark mb-0"></h4>
-              </div>
-              <div class="text-end">
-                <span class="text-muted small d-block">Score Estimado:</span>
-                <span class="h4 fw-bold text-primary mb-0"><span id="auditResultScore">88</span>/100</span>
-              </div>
-            </div>
-
-            <div class="row g-3 mb-3 text-center">
-              <div class="col-4">
-                <div class="p-2.5 rounded-3 bg-light border">
-                  <span class="text-muted small d-block" style="font-size: 0.75rem;">Visibilidade Orgânica</span>
-                  <strong id="auditResultImpacto" class="text-success fs-6">+144% no Maps</strong>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="p-2.5 rounded-3 bg-light border">
-                  <span class="text-muted small d-block" style="font-size: 0.75rem;">Tempo Economizado</span>
-                  <strong id="auditResultHoras" class="text-dark fs-6">24h / mês</strong>
-                </div>
-              </div>
-              <div class="col-4">
-                <div class="p-2.5 rounded-3 bg-light border">
-                  <span class="text-muted small d-block" style="font-size: 0.75rem;">Faturamento Protegido</span>
-                  <strong id="auditResultRisco" class="text-primary fs-6">R$ 2.800 / mês</strong>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-3 rounded-3 bg-light border mb-3">
-              <div class="d-flex align-items-center gap-1.5 small fw-bold text-dark mb-1">
-                <i class="bi bi-robot text-primary"></i> Exemplo de Resposta Inteligente da IA para o seu Negócio:
-              </div>
-              <p id="auditResultTextoResposta" class="small text-muted mb-0 fst-italic"></p>
-            </div>
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
-              <span class="text-muted small"><i class="bi bi-check-circle-fill text-success me-1"></i> Pronto para pilotar em 1 minuto</span>
-              <a href="{{ url_for('authorize') }}" class="btn btn-success btn-sm rounded-pill px-4 py-2 fw-bold shadow-sm">
-                Conectar Grátis Agora ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Grid de Recursos de Alto Impacto (4 Pilares) -->
-  <section class="mb-5">
-    <div class="text-center mb-4">
-      <h3 class="fw-bold text-dark">Por que as melhores marcas usam o ComentsIA?</h3>
-      <p class="text-muted" style="max-width: 620px; margin: 0 auto;">
-        Tecnologia desenhada para aumentar seu ranqueamento local e fidelizar clientes sem sobrecarregar sua equipe.
-      </p>
-    </div>
-
-    <div class="row g-4">
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="glass-card-futuristic feature-item-card blue">
-          <div class="feature-icon-bubble bubble-blue">
-            <i class="bi bi-graph-up-arrow"></i>
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Topo do Google Maps</h5>
-          <p class="text-muted small mb-0">
-            O algoritmo do Google prioriza empresas ativas que respondem todos os feedbacks, gerando até <strong>+144% de visibilidade orgânica</strong>.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="glass-card-futuristic feature-item-card green">
-          <div class="feature-icon-bubble bubble-green">
-            <i class="bi bi-shield-heart"></i>
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Tom Humanizado & Anti-Crise</h5>
-          <p class="text-muted small mb-0">
-            5 estilos corporativos com empatia psicológica. Trata avaliações negativas com elegância e reverte clientes insatisfeitos em defensores.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="glass-card-futuristic feature-item-card yellow">
-          <div class="feature-icon-bubble bubble-yellow">
-            <i class="bi bi-translate"></i>
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Multilíngue Automático</h5>
-          <p class="text-muted small mb-0">
-            Atenda clientes e turistas internacionais sem esforço: a IA detecta o idioma nativo (EN, ES, FR, DE, IT) e responde com fluência impecável.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-6 col-lg-3">
-        <div class="glass-card-futuristic feature-item-card cyan">
-          <div class="feature-icon-bubble bubble-cyan">
-            <i class="bi bi-buildings"></i>
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Matriz & Multi-Filiais</h5>
-          <p class="text-muted small mb-0">
-            Gerencie 1, 10 ou centenas de unidades no mesmo painel com relatórios executivos em PDF com 100% de exatidão matemática para diretoria.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Como Funciona em 3 Passos -->
-  <section class="mb-5 py-4 px-3 rounded-4 bg-white border shadow-sm">
-    <div class="text-center mb-4">
-      <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1.5 rounded-pill mb-2">Simplicidade & Velocidade</span>
-      <h3 class="fw-bold text-dark">Como funciona na prática?</h3>
-      <p class="text-muted small">Ativação instantânea em menos de 2 minutos, sem necessidade de treinamento.</p>
-    </div>
-
-    <div class="row g-4 text-center">
-      <div class="col-12 col-md-4">
-        <div class="p-3">
-          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary fw-bold fs-4 mb-3" style="width: 54px; height: 54px;">
-            1
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Conecte sua Conta</h5>
-          <p class="text-muted small mb-0">
-            Faça login seguro com sua conta do Google Meu Negócio em apenas um clique oficial.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <div class="p-3">
-          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10 text-success fw-bold fs-4 mb-3" style="width: 54px; height: 54px;">
-            2
-          </div>
-          <h5 class="fw-bold text-dark mb-2">A IA Assume o Monitoramento</h5>
-          <p class="text-muted small mb-0">
-            A plataforma sincroniza as avaliações e sugere respostas assertivas calibradas com o tom da sua marca.
-          </p>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <div class="p-3">
-          <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-10 text-warning fw-bold fs-4 mb-3" style="width: 54px; height: 54px;">
-            3
-          </div>
-          <h5 class="fw-bold text-dark mb-2">Mais Vendas & Reputação</h5>
-          <p class="text-muted small mb-0">
-            Sua nota média sobe, sua empresa ganha relevância máxima no Maps e novos clientes fecham com você.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Estatísticas de Impacto (Glass Cards) -->
-  <section class="mb-5">
-    <div class="row g-3">
-      <div class="col-6 col-lg-3">
-        <div class="glass-card-futuristic text-center p-4">
-          <div class="fs-2 fw-bold text-primary count" data-target="93" data-suffix="%">93%</div>
-          <div class="small text-muted mt-1">dos clientes leem avaliações antes de comprar</div>
-        </div>
-      </div>
-      <div class="col-6 col-lg-3">
-        <div class="glass-card-futuristic text-center p-4">
-          <div class="fs-2 fw-bold text-success count" data-target="5" data-suffix="x">5x</div>
-          <div class="small text-muted mt-1">mais velocidade para responder seus feedbacks</div>
-        </div>
-      </div>
-      <div class="col-6 col-lg-3">
-        <div class="glass-card-futuristic text-center p-4">
-          <div class="fs-2 fw-bold text-warning count" data-target="4.9" data-suffix="★">4.9★</div>
-          <div class="small text-muted mt-1">média de reputação alcançada por nossos clientes</div>
-        </div>
-      </div>
-      <div class="col-6 col-lg-3">
-        <div class="glass-card-futuristic text-center p-4">
-          <div class="fs-2 fw-bold count gradient-text" data-target="144" data-suffix="%">+144%</div>
-          <div class="small text-muted mt-1">de conversão e alcance orgânico no Google Maps</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Planos Resumidos -->
-  <section class="mb-5">
-    <div class="text-center mb-4">
-      <h3 class="fw-bold text-dark">Planos transparentes e escaláveis</h3>
-      <p class="text-muted">Comece sem custos e evolua conforme o crescimento do seu negócio.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-12 col-md-4">
-        <div class="pricing-mini-card">
-          <span class="badge bg-light text-secondary border align-self-start mb-2">Início</span>
-          <h4 class="fw-bold text-dark mb-1">Starter Free</h4>
-          <div class="fs-2 fw-bold text-dark my-2">R$ 0<small class="fs-6 text-muted">/mês</small></div>
-          <ul class="list-unstyled text-muted small mt-2 mb-4 flex-grow-1">
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>20 avaliações/mês</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Dashboard de métricas Google</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Personalização de tom de voz</li>
-          </ul>
-          <a href="{{ url_for('planos') }}" class="btn btn-outline-primary w-100">Começar Grátis</a>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <div class="pricing-mini-card highlight">
-          <span class="badge position-absolute top-0 start-50 translate-middle rounded-pill px-3 py-1 bg-primary text-white shadow">Mais Escolhido</span>
-          <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 align-self-start mb-2">Profissional</span>
-          <h4 class="fw-bold text-dark mb-1">Pro</h4>
-          <div class="fs-2 fw-bold text-dark my-2">R$ 49,99<small class="fs-6 text-muted">/mês</small></div>
-          <ul class="list-unstyled text-muted small mt-2 mb-4 flex-grow-1">
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Respostas com IA Ilimitadas</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Automação Google Meu Negócio</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Contexto e Branding avançados</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Respostas empáticas & Anti-Crise</li>
-          </ul>
-          <a href="{{ url_for('planos') }}" class="btn btn-primary w-100">Assinar Plano Pro</a>
-        </div>
-      </div>
-
-      <div class="col-12 col-md-4">
-        <div class="pricing-mini-card">
-          <span class="badge bg-light text-secondary border align-self-start mb-2">Multiunidades</span>
-          <h4 class="fw-bold text-dark mb-1">Business</h4>
-          <div class="fs-2 fw-bold text-dark my-2">R$ 79,99<small class="fs-6 text-muted">/mês</small></div>
-          <ul class="list-unstyled text-muted small mt-2 mb-4 flex-grow-1">
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Gestão de Filiais & Redes (Matriz)</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Relatórios Executivos em PDF</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Sincronização prioritária 48h</li>
-            <li class="mb-2"><i class="bi bi-check2 text-primary me-2 fw-bold"></i>Suporte VIP dedicado</li>
-          </ul>
-          <a href="{{ url_for('planos') }}" class="btn btn-outline-primary w-100">Assinar Business</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quem Somos (Versão Nítida e Clara na Landing Page) -->
-  <section class="mb-5">
-    <div class="glass-card-futuristic p-4 p-md-5">
-      <div class="text-center mb-4">
-        <img src="{{ url_for('static', filename='logo-symbol.png') }}" alt="ComentsIA" style="width: 52px; height: 52px;" class="mb-2">
-        <h2 class="fw-bold text-dark">Sobre a ComentsIA</h2>
-      </div>
-
-      <p class="text-secondary fs-6 leading-relaxed mb-3">
-        A <strong>ComentsIA</strong> é a plataforma definitiva em inteligência de reputação e automação de atendimento digital. Criada para empoderar empresas a responderem cada cliente com velocidade, empatia e assertividade estratégica no <strong>Google Meu Negócio</strong>.
-      </p>
-      <p class="text-secondary fs-6 leading-relaxed mb-4">
-        Mais de 90% das decisões de compra no comércio local começam com uma busca no Google Maps. Marcas que respondem ativamente transmitem autoridade, reduzem a perda de clientes e multiplicam suas taxas de conversão de novos visitantes.
-      </p>
-
-      <div class="row g-3">
-        <div class="col-md-6">
-          <div class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill text-success fs-5 mt-1"></i>
-            <div><strong>Centralização Completa:</strong> Monitore todas as avaliações da sua empresa e filiais em um único lugar seguro.</div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill text-success fs-5 mt-1"></i>
-            <div><strong>IA Especializada em Conversão:</strong> Respostas contextualizadas que respeitam o vocabulário e o tom da sua marca.</div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill text-success fs-5 mt-1"></i>
-            <div><strong>Diagnóstico & Relatórios PDF:</strong> Identifique padrões de elogios e pontos de melhoria com parecer estratégico de IA.</div>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill text-success fs-5 mt-1"></i>
-            <div><strong>Segurança & LGPD:</strong> Integração direta pelas APIs oficiais do Google com criptografia de ponta a ponta.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-4 pt-2">
-        <a href="{{ url_for('quem_somos') }}" class="btn btn-outline-primary px-4">
-          Conhecer Nossa História Completa <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- JS: Contadores & Simulador de Auditoria da Landing Page -->
-  <script>
-    function animateCount(el){
-      const tgt=parseFloat(el.dataset.target||'0'), suf=el.dataset.suffix||'', dur=1100, s=performance.now(), float=!Number.isInteger(tgt);
-      function f(n){
-        const p=Math.min(1,(n-s)/dur), v=tgt*p;
-        el.textContent=(float?v.toFixed(1):Math.round(v))+(suf? (suf.startsWith(' ')?suf:' '+suf):'');
-        if(p<1) requestAnimationFrame(f);
-      }
-      requestAnimationFrame(f);
-    }
-    document.querySelectorAll('.count').forEach(animateCount);
-
-    function executarSimulacaoAuditoria() {
-      const nome = document.getElementById('auditInputNome').value.trim();
-      const canal = document.getElementById('auditInputCanal').value;
-      const volume = parseInt(document.getElementById('auditInputVolume').value || '15', 10);
-      const btn = document.getElementById('btnExecutarAuditoria');
-
-      if (!nome) return;
-
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Auditando com IA em tempo real...';
-
-      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-
-      fetch('/api/auditoria-publica', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRFToken': csrfToken
-        },
-        body: JSON.stringify({ nome: nome, canal: canal, volume: volume })
-      })
-      .then(res => res.json())
-      .then(data => {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-cpu-fill"></i> Gerar Diagnóstico com IA';
-
-        if (data.success) {
-          document.getElementById('auditResultEmpty').classList.add('d-none');
-          const resultContent = document.getElementById('auditResultContent');
-          resultContent.classList.remove('d-none');
-
-          document.getElementById('auditResultEmpresaNome').innerText = data.nome;
-          document.getElementById('auditResultSegmento').innerText = data.segmento || 'Segmento Analisado';
-          document.getElementById('auditResultScore').innerText = data.score || '90';
-          document.getElementById('auditResultImpacto').innerText = data.visibilidade_impacto || '+144% no Maps';
-          document.getElementById('auditResultHoras').innerText = data.horas_economizadas || '24h / mês';
-          document.getElementById('auditResultRisco').innerText = data.risco_perda_mensal || 'R$ 2.800 / mês';
-          document.getElementById('auditResultTextoResposta').innerText = data.exemplo_resposta || '';
-        }
-      })
-      .catch(err => {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-cpu-fill"></i> Gerar Diagnóstico com IA';
-        
-        document.getElementById('auditResultEmpty').classList.add('d-none');
-        document.getElementById('auditResultContent').classList.remove('d-none');
-        document.getElementById('auditResultEmpresaNome').innerText = nome;
-        document.getElementById('auditResultSegmento').innerText = 'Comércio & Serviços';
-        document.getElementById('auditResultScore').innerText = '92';
-        document.getElementById('auditResultImpacto').innerText = '+150% no Maps';
-        document.getElementById('auditResultHoras').innerText = '24h / mês';
-        document.getElementById('auditResultRisco').innerText = 'R$ 2.400 / mês';
-        document.getElementById('auditResultTextoResposta').innerText = `“Olá! Agradecemos muito a sua avaliação da ${nome}! Nossa equipe trabalha com dedicação total para entregar a melhor experiência. Conte sempre conosco!”`;
-      });
-    }
-  </script>
-
-  <!-- ====== FIM NÃO LOGADO ====== -->
-
-  {% else %}
 
   <!-- =======================================================
        SEÇÃO LOGADO (DASHBOARD METRICS COM SELETOR DE FILIAL/FICHAS)
@@ -1095,8 +444,6 @@
     })();
   </script>
 
-  {% endif %}
-
 </div>
-
+{% endif %}
 {% endblock %}

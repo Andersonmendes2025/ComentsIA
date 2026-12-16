@@ -1,0 +1,554 @@
+.orbita * {
+  box-sizing: border-box;
+}
+.orbita {
+  margin: 0;
+  font:
+    16px "Segoe UI",
+    Arial,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  --bg: #090e18;
+  --ink: #f7faff;
+  --accent: #69ecce;
+  --btn: #061610;
+  --paper: #111c29;
+  --muted: #adbdce;
+  --line: #314358;
+}
+.orbita button,
+.orbita a,
+.orbita select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.orbita button {
+  border: 0;
+  background: none;
+}
+.orbita button:hover,
+.orbita a:hover {
+  opacity: 0.78;
+}
+.orbita header,
+.orbita .hero {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+.orbita header,
+.orbita .orbit-row,
+.orbita .links,
+.orbita .logos,
+.orbita nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.orbita header {
+  height: 78px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 600;
+}
+.orbita header b {
+  margin-right: auto;
+  font: bold 25px Arial;
+  letter-spacing: -1.5px;
+}
+.orbita i {
+  display: inline-block;
+  font: 700 17px Arial;
+  letter-spacing: 1px;
+  background: var(--accent);
+  color: var(--bg);
+  padding: 4px 6px 6px;
+  border-radius: 9px 9px 9px 0;
+  vertical-align: middle;
+}
+.orbita header a:last-child {
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+.orbita .hero {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: center;
+  gap: 5%;
+  min-height: calc(100svh - 78px);
+  padding: 60px 0 112px;
+}
+.orbita h1 {
+  font: 700 clamp(50px, 5.65vw, 83px)/1.01 Arial;
+  letter-spacing: -0.075em;
+  margin: 25px 0;
+}
+.orbita em {
+  font-style: normal;
+  color: var(--accent);
+}
+.orbita p {
+  line-height: 1.55;
+  margin: 0;
+  max-width: 465px;
+  font-size: 20px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.orbita .logos {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.orbita .logos img:last-child {
+  filter: brightness(0) invert(1);
+}
+.orbita .links {
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.orbita .links a:first-child {
+  background: var(--accent);
+  color: var(--btn);
+  padding: 16px 22px;
+  font-weight: 650;
+  border-radius: 8px;
+}
+.orbita .links a:last-child {
+  font-weight: 600;
+  border-bottom: 1px solid;
+  padding: 6px 0;
+}
+.orbita aside {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+.orbita svg {
+  position: absolute;
+  left: -4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 108%;
+  z-index: -1;
+  color: var(--accent);
+}
+.orbita article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 18px 48px #0e234411;
+}
+.orbita article {
+  width: 83%;
+  margin: auto;
+  box-shadow: 0 30px 80px #0008;
+}
+.orbita .orbit-row {
+  gap: 10px;
+  justify-content: space-between;
+}
+.orbita small,
+.orbita label {
+  font:
+    600 12px/1.5 Consolas,
+    monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.orbita strong {
+  color: #e68c06;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+.orbita strong {
+  color: var(--accent);
+}
+.orbita blockquote {
+  margin: 17px 0 22px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.35px;
+}
+.orbita .edit {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.orbita select {
+  font-size: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+}
+.orbita textarea {
+  font:
+    16px/1.55 "Segoe UI",
+    Arial;
+  color: inherit;
+  display: block;
+  background: transparent;
+  border: 0;
+  width: 100%;
+  padding: 0;
+  margin: 14px 0;
+  resize: vertical;
+  min-height: 110px;
+}
+.orbita textarea:focus {
+  outline: 1px solid var(--accent);
+}
+.orbita button {
+  color: var(--accent);
+  padding: 5px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.orbita footer {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 18px;
+}
+.orbita footer {
+  background: var(--bg);
+  width: fit-content;
+  margin: 24px auto 0;
+  padding: 4px 10px;
+}
+@media (max-width: 900px) {
+  .orbita .hero {
+    display: block;
+    padding: 42px 0 110px;
+  }
+  .orbita section {
+    max-width: 610px;
+    margin: auto;
+  }
+  .orbita aside {
+    max-width: 580px;
+    margin: 54px auto 0;
+  }
+  .orbita article {
+    width: 95%;
+  }
+  .orbita article {
+    padding: 20px;
+  }
+  .orbita p {
+    font-size: 18px;
+  }
+  .orbita header {
+    height: 68px;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .orbita header b {
+    font-size: 21px;
+  }
+  .orbita header a:last-child {
+    padding: 8px 12px;
+  }
+  .orbita .links {
+    gap: 15px;
+    font-size: 14px;
+  }
+  .orbita .links a:first-child {
+    padding: 14px 16px;
+  }
+  .orbita small,
+  .orbita label {
+    letter-spacing: 0.3px;
+  }
+  .orbita h1 {
+    font-size: clamp(39px, 11vw, 64px);
+  }
+  .orbita textarea {
+    min-height: 145px;
+  }
+  .orbita .logos {
+    font-size: 13px;
+  }
+  .orbita blockquote {
+    font-size: 18px;
+  }
+}
+.orbita header b,
+.orbita .bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.orbita header img {
+  width: 39px;
+  height: 39px;
+}
+.orbita .hero {
+  min-height: clamp(640px, 82vh, 890px);
+  padding: 82px 0 104px;
+}
+.orbita .logos {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.orbita .content {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+.orbita .content section {
+  border-top: 1px solid var(--line);
+  padding: 90px 0;
+}
+.orbita .content small {
+  color: var(--accent);
+}
+.orbita h2 {
+  font: 700 clamp(42px, 4.6vw, 69px)/1.04 Arial;
+  letter-spacing: -0.065em;
+  margin: 22px 0 38px;
+}
+.orbita .split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 8%;
+  align-items: center;
+}
+.orbita #steps button {
+  display: block;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 23px 8px;
+  width: 100%;
+  text-align: left;
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.orbita #steps button:before {
+  content: "+";
+  margin-right: 16px;
+  color: var(--accent);
+}
+.orbita #steps button[aria-pressed="true"] {
+  color: white;
+  border-color: var(--accent);
+}
+.orbita #steps button[aria-pressed="true"]:before {
+  content: "−";
+}
+.orbita #steps span {
+  display: none;
+  margin: 12px 0 0 30px;
+  font:
+    17px/1.55 "Segoe UI",
+    sans-serif;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.orbita #steps [aria-pressed="true"] span {
+  display: block;
+}
+.orbita .screen {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 32px;
+  min-height: 390px;
+}
+.orbita .screen .orbit-row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.orbita h3 {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+.orbita .review {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.orbita .review img {
+  width: 30px;
+}
+.orbita .review img[alt="iFood"] {
+  filter: brightness(0) invert(1);
+}
+.orbita .review b {
+  display: block;
+  color: white;
+  margin-bottom: 4px;
+}
+.orbita .review strong {
+  margin-left: auto;
+  font-size: 14px;
+}
+.orbita .panel p,
+.orbita details p,
+.orbita #tempo p {
+  font-size: 17px;
+  margin: 10px 0 18px;
+}
+.orbita .calc {
+  padding: 15px 6%;
+  color: var(--muted);
+}
+.orbita output {
+  font: bold clamp(50px, 5vw, 72px) Arial;
+  letter-spacing: -4px;
+  color: var(--accent);
+}
+.orbita .calc label {
+  display: flex;
+  justify-content: space-between;
+  font:
+    16px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 24px 0 10px;
+  color: white;
+}
+.orbita .calc label b {
+  color: var(--accent);
+}
+.orbita input {
+  accent-color: var(--accent);
+  width: 100%;
+  cursor: pointer;
+}
+.orbita #duvidas {
+  align-items: start;
+}
+.orbita details {
+  border-bottom: 1px solid var(--line);
+}
+.orbita summary {
+  font-size: 19px;
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 0;
+}
+.orbita summary:after {
+  content: "+";
+  float: right;
+  color: var(--accent);
+}
+.orbita details[open] summary:after {
+  content: "−";
+}
+.orbita .end {
+  text-align: center;
+  background: radial-gradient(ellipse at bottom, #103531, transparent 72%);
+}
+.orbita .end .links {
+  justify-content: center;
+}
+.orbita .bottom {
+  padding: 28px 0 110px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+.orbita .bottom a {
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 15px;
+}
+.orbita .bottom a:first-of-type {
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .orbita header .extra {
+    display: none;
+  }
+  .orbita .hero {
+    padding: 48px 0 90px;
+  }
+  .orbita .content section {
+    padding: 54px 0;
+  }
+  .orbita .split {
+    display: block;
+  }
+  .orbita .screen {
+    margin-top: 24px;
+    padding: 20px;
+    min-height: 350px;
+  }
+  .orbita .calc {
+    padding: 0;
+  }
+  .orbita .review {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .orbita .review div {
+    flex: 1;
+  }
+  .orbita .review strong {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .orbita .logos {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .orbita .bottom {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .orbita .bottom a {
+    font-size: 12px;
+  }
+  .orbita header img {
+    width: 29px;
+    height: 29px;
+  }
+  .orbita header b {
+    gap: 4px;
+  }
+  .orbita svg {
+    max-height: 110%;
+  }
+}
+
+html body {
+  background: #090e18 !important;
+}
+body > .custom-navbar {
+  display: none !important;
+}
+body > main.py-4 {
+  padding: 0 !important;
+}
+body > .footer-comentsia {
+  margin: 0 !important;
+}
+.orbita h1,
+.orbita h2,
+.orbita h3 {
+  color: inherit;
+}
+.orbita .edit textarea {
+  width: 100%;
+}
+.orbita .panel[hidden] {
+  display: none;
+}
+
+.orbita .bottom {
+  padding-bottom: 35px;
+}
+.orbita a:focus-visible,
+.orbita button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
