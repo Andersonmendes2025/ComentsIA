@@ -27,7 +27,7 @@ stripe
 
 APScheduler>=3.11.0
 redis>=5.0.8
-sentry-sdk[flask]>=2.13.0
+sentry-sdk[flask]==2.46.0
 
 cryptography>=43.0.1
 pillow>=10.4.0
